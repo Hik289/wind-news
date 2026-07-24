@@ -12,51 +12,76 @@
   <img src="assets/readme-figure.png" alt="Wind News Signal Pipeline overview" width="100%">
 </p>
 
-The overview figure shows the news research flow: ingest articles, normalize text, tag entities and industries, aggregate sentiment signals, backtest them, and export reports.
+**Figure 1.** The overview figure shows the news research flow: ingest articles, normalize text, tag entities and industries, aggregate sentiment signals, backtest them, and export reports.
 
-## Overview
+## Scope
 
-Wind News Signal Pipeline turns news data into structured industry signals. The repository includes conversion utilities, text-factor assets, industry duplicate handling, result folders, and a main script for running the end-to-end process.
+This repository is organized as a conference-style research artifact for news ingestion, signal construction, and backtest reporting. Wind News Signal Pipeline turns news data into structured industry signals. The repository includes conversion utilities, text-factor assets, industry duplicate handling, result folders, and a main script for running the end-to-end process.
 
-## What Is Included
+The README is structured for fast inspection by reviewers and future collaborators: it states the artifact scope, the main entry points, the reproduction path, and the outputs that should be checked after a run.
 
-- `主函数.py`: main execution script.
-- `convert_pickle.py`: data conversion utility.
-- `news_factor`: news-factor construction asset.
-- `indus_dup/`: industry duplicate handling resources.
-- `results/`: saved backtest or signal outputs.
-- `代码结构详细介绍.txt`: local code-structure notes.
+## Artifact Contents
 
-## Quick Start
+| Component | Role |
+| --- | --- |
+| `主函数.py` | main execution script. |
+| `convert_pickle.py` | data conversion utility. |
+| `news_factor` | news-factor construction asset. |
+| `indus_dup/` | industry duplicate handling resources. |
+| `results/` | saved backtest or signal outputs. |
+| `代码结构详细介绍.txt` | local code-structure notes. |
+
+## Reproduction Guide
 
 1. `git clone git@github.com:Hik289/wind-news.git`
 2. `python -m venv .venv && source .venv/bin/activate`
 3. `python -m pip install -U pip numpy pandas scipy matplotlib openpyxl`
 4. Configure local data paths, then run `主函数.py` and inspect outputs under `results/`.
 
-## Suggested Workflow
+For a full rerun, record the data window, random seed, software versions, machine type, and command used for each experiment. Keep raw datasets outside Git unless they are small public fixtures.
 
-1. Start with the smallest runnable script or notebook listed above.
-2. Keep raw data paths and credentials outside the repository.
-3. Save generated figures, tables, and reports under the existing result folders.
-4. When an experiment becomes stable, record the exact data window, parameters, and command used to reproduce it.
+## Experimental Workflow
 
-## Repository Map
+| Stage | What to Check |
+| --- | --- |
+| Setup | Confirm local data paths, environment packages, and any MATLAB or notebook paths before running experiments. |
+| Run | Execute the smallest script or notebook first, then scale to the full experiment once outputs match expectations. |
+| Inspect | Compare generated figures, logs, tables, and saved result folders against the intended analysis. |
+| Extend | Add new experiments as separate scripts or notebooks with explicit names instead of overwriting existing artifacts. |
 
-- `assets/readme-figure.png`: README overview figure.
-- Project scripts and notebooks: core research entry points.
-- Result or report folders: generated artifacts used for analysis and review.
+## Expected Outputs
+
+- Recreated figures, tables, notebooks, reports, or saved result files from the listed entry points.
+- A clear mapping from each experiment command to its generated output location.
+- Updated notes when a script depends on local data, private paths, or external software.
 
 ## Paper or Reference
 
 No external paper link is currently attached to this project. For now, the code, notebooks, and notes in this repository are the primary reference artifact.
 
+## Citation
+
+If this repository supports academic work, cite the linked paper when available. Otherwise cite the repository version used in your experiment.
+
+```bibtex
+@misc{wind_news_artifact_2026,
+  title = {{Wind News Signal Pipeline}},
+  author = {Hik289},
+  year = {2026},
+  howpublished = {\url{https://github.com/Hik289/wind-news}},
+  note = {Research artifact}
+}
+```
+
 ## License
 
 No explicit license file is included yet. Add one before public reuse, redistribution, or package release.
 
-## Maintenance Notes
+## Reviewer Notes
 
-- Add a pinned environment file if this project is prepared for external installation.
-- Keep large datasets outside Git and document where each script expects them locally.
-- Prefer small, named experiment outputs over overwriting shared result files.
+| Item | Status |
+| --- | --- |
+| Code | Included in this repository. |
+| Data | Expected to be configured locally unless a small fixture is committed. |
+| Environment | Base dependencies are listed in the reproduction guide; pin a lockfile for archival release. |
+| Results | Store generated artifacts under the existing result, report, log, or output folders. |
