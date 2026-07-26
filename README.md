@@ -12,17 +12,22 @@
   <img src="assets/readme-figure.png" alt="Wind News Signal Pipeline overview" width="100%">
 </p>
 
-**Figure 1.** The overview figure shows the news research flow: ingest articles, normalize text, tag entities and industries, aggregate sentiment signals, backtest them, and export reports.
+## Abstract
 
-## Scope
+This repository is a conference-style artifact for financial news signal construction and backtest reporting. It packages the code and notes needed to inspect the central research question: How can news text be normalized, tagged, aggregated, and evaluated as an industry signal? The emphasis is on transparent entry points, reproducible execution, and clear separation between code, local data, and generated outputs.
 
-This repository is organized as a conference-style research artifact for news ingestion, signal construction, and backtest reporting. Wind News Signal Pipeline turns news data into structured industry signals. The repository includes conversion utilities, text-factor assets, industry duplicate handling, result folders, and a main script for running the end-to-end process.
+## Artifact at a Glance
 
-The README is structured for fast inspection by reviewers and future collaborators: it states the artifact scope, the main entry points, the reproduction path, and the outputs that should be checked after a run.
+| Item | Details |
+| --- | --- |
+| Research question | How can news text be normalized, tagged, aggregated, and evaluated as an industry signal? |
+| Primary artifact | Main script, conversion utility, news factor assets, results, and code notes. |
+| Main entry points | `主函数.py`, `convert_pickle.py`, `news_factor`, `results/` |
+| Expected outputs | News signals, backtest results, and exported research summaries. |
 
-## Artifact Contents
+## Repository Structure
 
-| Component | Role |
+| Item | Details |
 | --- | --- |
 | `主函数.py` | main execution script. |
 | `convert_pickle.py` | data conversion utility. |
@@ -31,29 +36,29 @@ The README is structured for fast inspection by reviewers and future collaborato
 | `results/` | saved backtest or signal outputs. |
 | `代码结构详细介绍.txt` | local code-structure notes. |
 
-## Reproduction Guide
+## Reproducibility Protocol
 
 1. `git clone git@github.com:Hik289/wind-news.git`
 2. `python -m venv .venv && source .venv/bin/activate`
 3. `python -m pip install -U pip numpy pandas scipy matplotlib openpyxl`
 4. Configure local data paths, then run `主函数.py` and inspect outputs under `results/`.
+5. Record the data window, random seed, software versions, machine type, and exact command used for any full rerun.
+6. Store regenerated figures, tables, checkpoints, or reports under the existing result folders instead of overwriting raw inputs.
 
-For a full rerun, record the data window, random seed, software versions, machine type, and command used for each experiment. Keep raw datasets outside Git unless they are small public fixtures.
+## Evaluation Protocol
 
-## Experimental Workflow
-
-| Stage | What to Check |
+| Step | Reviewer-facing check |
 | --- | --- |
-| Setup | Confirm local data paths, environment packages, and any MATLAB or notebook paths before running experiments. |
-| Run | Execute the smallest script or notebook first, then scale to the full experiment once outputs match expectations. |
-| Inspect | Compare generated figures, logs, tables, and saved result folders against the intended analysis. |
-| Extend | Add new experiments as separate scripts or notebooks with explicit names instead of overwriting existing artifacts. |
+| Environment | Confirm the listed runtime or notebook environment starts without modifying tracked files. |
+| Minimal run | Execute the smallest entry point before launching longer experiments. |
+| Output check | Compare regenerated files with the expected figures, tables, logs, or reports named in this README. |
+| Extension check | Add new runs as separate scripts, notebooks, or result folders with explicit names. |
 
-## Expected Outputs
+## Expected Results
 
-- Recreated figures, tables, notebooks, reports, or saved result files from the listed entry points.
-- A clear mapping from each experiment command to its generated output location.
-- Updated notes when a script depends on local data, private paths, or external software.
+- The main scripts or notebooks should regenerate the project-specific artifacts listed in **Artifact at a Glance**.
+- Outputs should be traceable to a command, parameter setting, and data window.
+- Any private data path or machine-specific setting should be documented before sharing the artifact externally.
 
 ## Paper or Reference
 
@@ -61,7 +66,7 @@ No external paper link is currently attached to this project. For now, the code,
 
 ## Citation
 
-If this repository supports academic work, cite the linked paper when available. Otherwise cite the repository version used in your experiment.
+If this repository supports a paper, cite the paper first and the artifact version second. If no paper is attached, cite the repository snapshot used in the experiment.
 
 ```bibtex
 @misc{wind_news_artifact_2026,
@@ -69,7 +74,7 @@ If this repository supports academic work, cite the linked paper when available.
   author = {Hik289},
   year = {2026},
   howpublished = {\url{https://github.com/Hik289/wind-news}},
-  note = {Research artifact}
+  note = {Conference-style research artifact}
 }
 ```
 
@@ -77,11 +82,11 @@ If this repository supports academic work, cite the linked paper when available.
 
 No explicit license file is included yet. Add one before public reuse, redistribution, or package release.
 
-## Reviewer Notes
+## Reviewer Checklist
 
-| Item | Status |
+| Claim | How to inspect it |
 | --- | --- |
-| Code | Included in this repository. |
-| Data | Expected to be configured locally unless a small fixture is committed. |
-| Environment | Base dependencies are listed in the reproduction guide; pin a lockfile for archival release. |
-| Results | Store generated artifacts under the existing result, report, log, or output folders. |
+| Code availability | Code and notebooks are present in the repository. |
+| Reproducibility | The protocol above gives the expected setup and run order. |
+| Result traceability | Generated outputs should live in named result, report, log, or output folders. |
+| Extensibility | New experiments should preserve existing artifacts and add clearly named outputs. |
